@@ -50,7 +50,7 @@
             <div class="d-flex align-items-left gap-2 ms-auto controls-margin">
 
                 <div class="d-flex align-items-center gap-2 ms-auto">
-                    <a href="{{ site.baseurl }}/{{page.lang}}/services" class="btn btn-outline-secondary btn-sm" alt="Services"
+                    <a href="{{ site.baseurl }}/{{page.lang}}/services" class="btn btn-outline-secondary btn-sm"
                         rel="noopener noreferrer">
                         <i class="bi bi-wrench-adjustable-circle"></i>
                     </a>
@@ -59,18 +59,18 @@
                         <i class="bi bi-github"></i>
                     </a>
                     <!-- Theme -->
-                    <button class="btn btn-outline-secondary btn-sm theme-switch">
+                    <button class="btn btn-outline-secondary btn-sm theme-switch" aria-label="Toggle theme">
                         <i class="bi bi-moon-fill moon-icon"></i>
                         <i class="bi bi-sun-fill sun-icon"></i>
                     </button>
 
                     <!-- Language -->
                     <div class="dropdown">
-                        <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="dropdown" aria-label="Select language">
                             {% if page.lang == 'pl' %}
-                            <img src="https://flagcdn.com/w20/pl.png" class="lang-flag">
+                            <img src="https://flagcdn.com/w20/pl.png" class="lang-flag" alt="PL">
                             {% else %}
-                            <img src="https://flagcdn.com/w20/gb.png" class="lang-flag">
+                            <img src="https://flagcdn.com/w20/gb.png" class="lang-flag" alt="GB">
                             {% endif %}
                         </button>
 
@@ -86,7 +86,7 @@
                             <li>
                                 <a class="dropdown-item lang-switch" data-lang="pl"
                                     href="{{ site.baseurl }}/pl{{ page.url | remove_first: '/pl' | remove_first: '/en' }}">
-                                    <img src="https://flagcdn.com/w20/pl.png" class="lang-flag">
+                                    <img src="https://flagcdn.com/w20/pl.png" class="lang-flag" alt="PL">
                                 </a>
                             </li>
                         </ul>

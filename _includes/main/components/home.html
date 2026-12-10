@@ -1,4 +1,4 @@
-<main>
+<div>
     <!-- LANDING -->
     <div class="landing-bg-sky">
         <div class="landing-bg ">
@@ -24,70 +24,246 @@
             </div>
         </div>
     </div>
-    <!-- PROJECTS & EDU -->
+    <!-- COMMERCIAL & NON_COMMERCIAL -->
     <div>
         <div class="min-vh-100 d-flex justify-content-center align-items-center position-relative">
             <div class="container">
-                <div class="row g-4">
-                    {% for projects in page.PROJECTS %}
-
+                <!-- COMMERCIAL -->
+                <div class="row g-4 my-3">
                     <div class="col-12">
-                        <h2 class="display-6 fw-bold mb-4">
-                            {{ projects.title }}
-                        </h2>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">{{ page.COMMERCIAL.title }}</h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
                     </div>
-
-                    {% for section in projects.children %}
                     <div class="col-12">
-                        <h3 class="h5 text-muted mb-3">
-                            {{ section.title }}
-                        </h3>
-
-                        <div class="row g-3">
-                            {% for entry in section.children %}
+                        <div class="row g-3 ">
+                            {% for entry in page.COMMERCIAL.children %}
                             <div class="col-12 col-md-6 col-xl-4">
                                 <div class="card h-100 border-0 shadow-sm">
                                     <div class="card-body p-4">
-
                                         <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-                                            <h4 class="h5 fw-semibold mb-0">
-                                                {{ entry.title }}
-                                            </h4>
-                                            <span class="badge text-bg-light border text-nowrap">
-                                                <i class="bi bi-calendar-range"></i> {{ entry.ended }} – {{
-                                                entry.started }}
-                                            </span>
+                                            <div class="col-6">
+                                                <h4 class="h5 fw-semibold mb-0">
+                                                    {{ entry.title }}
+                                                </h4>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="badge border text-nowrap w-100 text-body">
+                                                    <i class="bi bi-calendar-range"></i>
+                                                    {{entry.started }} – {{ entry.ended }}
+                                                </span>
+                                                {% if entry.company %}
+                                                <span class="badge border text-nowrap w-100 text-muted">
+                                                    <i class="bi bi-building me-1"></i>
+                                                    {{ entry.company }}
+                                                </span>
+                                                {% endif %}
+                                            </div>
                                         </div>
-
-                                        {% if entry.company %}
-                                        <p class="mb-0 text-muted">
-                                            <i class="bi bi-building me-1"></i>
-                                            {{ entry.company }}
+                                        <!-- RAW TEXT becouse bulletpoint looks ugly. -->
+                                        {% if entry.details %}
+                                        <p class="mb-0 text-center">
+                                            {{ entry.details }}
                                         </p>
                                         {% endif %}
-                                        <!-- TODO DETAILS <span>ss</span> -->
-
                                     </div>
                                 </div>
                             </div>
                             {% endfor %}
                         </div>
                     </div>
-                    {% endfor %}
-
-                    {% endfor %}
                 </div>
-                <hr>
-                <div class="row g-4">
-                    {% for projects in page.EDU %}
+                <!-- NON_COMMERCIAL -->
+                <div class="row g-4 my-3">
 
+                    <!-- Section title -->
                     <div class="col-12">
-                        <h2 class="display-6 fw-bold mb-2">
-                            {{ projects.title }}
-                        </h2>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">
+                                {{ page.NON_COMMERCIAL.title }}
+                            </h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
                     </div>
 
-                    {% for section in projects.children %}
+                    <!-- Carousel -->
+                    <div class="col-12">
+                        <div class="row align-items-center g-2">
+
+                            <!-- Previous -->
+                            <div class="col-auto">
+                                <button class="btn btn-outline-secondary rounded-circle" type="button"
+                                    data-bs-target="#nonCommercialCarousel" data-bs-slide="prev" aria-label="Previous">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                            </div>
+
+                            <!-- Slides -->
+                            <div class="col">
+                                <div id="nonCommercialCarousel" class="carousel slide" data-bs-ride="carousel"
+                                    style="height: 55vh;">
+
+                                    <div class="carousel-inner h-100">
+
+                                        {% for section in page.NON_COMMERCIAL.children %}
+                                        {% assign remainder = forloop.index0 | modulo: 3 %}
+
+                                        {% if remainder == 0 %}
+                                        <div class="carousel-item h-100 {% if forloop.first %}active{% endif %}">
+                                            <div class="row h-100 g-4 justify-content-center">
+                                                {% endif %}
+
+                                                <div class="col-md-4 d-flex">
+                                                    <div class="card w-100 h-100 bg-body text-body border shadow-sm">
+
+                                                        {% if section.mockup %}
+                                                        <img src="{{ section.mockup | relative_url }}"
+                                                            class="card-img-top object-fit-contain"
+                                                            alt="{{ section.title }}" style="height: 45%;">
+                                                        {% endif %}
+
+                                                        <div
+                                                            class="card-body d-flex flex-column overflow-auto text-center {% unless section.mockup %}justify-content-center{% endunless %}">
+                                                            <h5 class="card-title">{{ section.title }}</h5>
+
+                                                            <p class="card-text">
+                                                                {{ section.description }}
+                                                            </p>
+                                                            <div class="d-flex w-100 gap-2 mt-auto">
+
+                                                                {% if section.details %}
+                                                                <a href="{{ section.details }}"
+                                                                    class="btn btn-outline-secondary flex-fill"
+                                                                    target="_blank" rel="noopener noreferrer">
+                                                                    <i class="bi bi-eye-fill"></i>
+                                                                </a>
+                                                                {% endif %}
+
+                                                                {% if section.url %}
+                                                                <a href="{{ section.url }}"
+                                                                    class="btn btn-outline-secondary flex-fill"
+                                                                    target="_blank" rel="noopener noreferrer">
+                                                                    <i class="bi bi-box-arrow-up-right"></i>
+                                                                </a>
+                                                                {% endif %}
+
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                {% assign next = forloop.index | modulo: 3 %}
+                                                {% if next == 0 or forloop.last %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+
+                                        {% endfor %}
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Next -->
+                            <div class="col-auto">
+                                <button class="btn btn-outline-secondary rounded-circle" type="button"
+                                    data-bs-target="#nonCommercialCarousel" data-bs-slide="next" aria-label="Next">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- INFORMATION -->
+    <div>
+        <div class="min-vh-100 d-flex justify-content-center align-items-center position-relative">
+            <div class="container">
+                {% for section in page.INFORMATION %}
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">{{ section.technologies }}</h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
+                    </div>
+                    <div class="position-relative technologies-slider">
+                        <div id="technologies" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
+                            <!-- dynamically generated cards -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center mb-3 mt-3">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">{{ section.tools }}</h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
+                    </div>
+                    <div class="position-relative technologies-slider">
+                        <div id="tools" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
+                            <!-- dynamically generated cards -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center mb-3 mt-3">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">{{ section.topics }}</h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
+                    </div>
+                    <div class="position-relative technologies-slider">
+                        <div id="topics" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
+                            <!-- dynamically generated cards -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center mb-3 mt-3">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">{{ section.buzzterms }}</h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
+                    </div>
+                    <div class="position-relative technologies-slider">
+                        <div id="buzzterms" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
+                            <!-- dynamically generated cards -->
+                        </div>
+                    </div>
+                </div>
+                <div id="other_tpoics"></div>
+                <div id="other_tools"></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- EDU -->
+    <div>
+        <div class="d-flex justify-content-center align-items-center position-relative">
+            <div class="container">
+                <div class="row g-4">
+
+                    <div class="col-12">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-grow-1 border-top"></div>
+                            <h2 class="mx-3 mb-0 fw-bold text-uppercase">{{ page.EDU.title }}</h2>
+                            <div class="flex-grow-1 border-top"></div>
+                        </div>
+                    </div>
+
+                    {% for section in page.EDU.children %}
                     <div class="col-12">
                         <h3 class="h5 text-muted mb-3">
                             {{ section.title }}
@@ -106,7 +282,7 @@
                                             {% if entry.place && entry.started %}
                                             <span class="badge text-bg-primary">
                                                 <i class="bi bi-calendar-range"></i>
-                                                {{ entry.ended }} – {{ entry.started }}
+                                                {{ entry.started }} - {{ entry.ended }}
                                             </span>
                                             {% elsif entry.issued %}
                                             <span class="badge text-bg-primary">
@@ -150,75 +326,8 @@
                         </div>
                     </div>
                     {% endfor %}
-
-                    {% endfor %}
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- INFORMATION -->
-    <div>
-        <div class="min-vh-100 d-flex justify-content-center align-items-center position-relative">
-            <div class="container">
-                {% for section in page.INFORMATION %}
-                <div class="row g-4">
-                    <div class="col-12">
-                        <h2 class="display-6 fw-bold mb-4">
-                            {{ section.technologies }}
-                        </h2>
-                    </div>
-                    <!-- <div class="row g-3" id="technologies">?</div> -->
-                    <div class="position-relative technologies-slider">
-                        <div id="technologies" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
-                            <!-- dynamically generated cards -->
-                        </div>
-                    </div>
-                </div>
-                <div class="row g-4">
-                    <div class="col-12">
-                        <h4 class="display-6 fw-bold mb-4">
-                            {{ section.tools }}
-                        </h4>
-                    </div>
-                    <!-- <div class="row g-3" id="technologies">?</div> -->
-                    <div class="position-relative technologies-slider">
-                        <div id="tools" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
-                            <!-- dynamically generated cards -->
-                        </div>
-                    </div>
-                </div>
-                <div class="row g-4">
-                    <div class="col-12">
-                        <h4 class="display-6 fw-bold mb-4">
-                            {{ section.topics }}
-                        </h4>
-                    </div>
-                    <!-- <div class="row g-3" id="technologies">?</div> -->
-                    <div class="position-relative technologies-slider">
-                        <div id="topics" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
-                            <!-- dynamically generated cards -->
-                        </div>
-                    </div>
-                </div>
-                <div class="row g-4">
-                    <div class="col-12">
-                        <h4 class="display-6 fw-bold mb-4">
-                            {{ section.buzzterms }}
-                        </h4>
-                    </div>
-                    <!-- <div class="row g-3" id="technologies">?</div> -->
-                    <div class="position-relative technologies-slider">
-                        <div id="buzzterms" class="row g-3 flex-nowrap overflow-x-auto px-1 info-containder">
-                            <!-- dynamically generated cards -->
-                        </div>
-                    </div>
-                </div>
-
-                <div id="tools"></div>
-                <div id="other_tpoics"></div>
-                <div id="other_tools"></div>
-            </div>
-            {% endfor %}
         </div>
     </div>
     <!-- ANALYTICS -->
@@ -262,7 +371,7 @@
             </div>
         </div>
     </div>
-</main>
+</div>
 <!-- <pre>{{ page.EDU | inspect }}</pre> -->
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/styles/main/home-style.css">
 <script type="module" src="{{ site.baseurl }}/assets/scripts/main/home-script.js"></script>

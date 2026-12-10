@@ -11,9 +11,9 @@ META:
 
 #LANDING
 LANDING:
-  title: Welcome to WilkDev github.io page
+  title: Hi, I'm Szymon, and I'm a software developer.
   context: |
-   Designing and developing software tailored to your goals and workflow, turning your ideas into functional, effective solutions that streamline processes, improve efficiency, automate tasks, and help your business grow.
+   I build backend systems, web applications, APIs, and AI-powered solutions. Explore my projects, experience, and technical skills.
 
 # ABOUT
 ABOUT: 
@@ -27,26 +27,61 @@ ABOUT:
 
    I'm comfortable exploring new technologies and adapting to different projects, whether that's backend development, frontend work, full-stack applications, AI integration, or other software engineering challenges.
 
-# PROJECTS
-PROJECTS:
-  - title: Projects
-    children:
-    - title: Comertial
-      children:
-      - title: Full Stack Developer
-        company: ArmsLength AI
-        started: 12.2023
-        ended: 04.2026
-      - title: Intern for RESTful API Development in Spring Boot
-        company: CodersPeak
-        started: 08.2018
-        ended: 11.2018
-    - title: Personal  
+
+COMMERCIAL:
+  title: Commercial projects
+  children:
+    - title: Full Stack Developer
+      company: ArmsLength AI
+      started: 12.2023
+      ended: 04.2026
+      details: |
+       Comprehensive development and maintenance of
+       applications, designing and implementing backend systems
+       and APIs, developing business logic and integrations with
+       external services, managing PostgreSQL databases, S3
+       Storage, and AI/LLM workflows, deploying, monitoring, and
+       maintaining applications in an Azure environment using Git
+       and DevOps practices.
+    - title: Intern for RESTful API Development in Spring Boot
+      company: CodersPeak
+      started: 08.2018
+      ended: 11.2018
+      details: |
+       Creation of a RESTful API using Spring Boot technology, along
+       with the implementation of a MySQL database.
+       Communication was implemented using the OAuth 2.0
+       security protocol.
+       
+NON_COMMERCIAL:
+  title: Personal projects
+  children:
+    - title: GitHub Page
+      description: Personal portfolio website built with Jekyll and Bootstrap, showcasing my professional experience, education, skills, and projects. It also features a Services section with various web-based examples, tools and utilities. 
+      url: null
+      details: /pl/personal-projects/github-page
+      mockup: /assets/img/non-commercial/github-page-mockup.png
+    - title: Trivia Tracker
+      description: A Next.js application powered by Tailwind CSS and PostgreSQL for recording PvP quiz results, tracking player scores, comparing performance, and keeping match statistics. 
+      url: https://trivia-tracker-three.vercel.app/
+      details: /pl/personal-projects/trivia-tracker
+      mockup: /assets/img/non-commercial/trivia-tracker-mockup.png
+    - title: Terminal
+      description: An always-on, self-hosted environment running locally deployed own applications, databases, and custom services for personal management, automation, and more... 
+      url: null
+      details: /pl/personal-projects/terminal
+      mockup: null
+    - title: And more in progress...
+      description: null
+      url: null
+      details: null
+      mockup: null
+      
 
 # EDU
 EDU:
-  - title: Education
-    children:
+  title: Education
+  children:
     - title: General
       children:
       - title: Master degree
@@ -59,7 +94,7 @@ EDU:
         ended: 2018
         place: Wyższa Szkoła Ekonomii i Informatyki w Krakowie
         subject: Computer Science and Econometrics
-    - title: Certyfikaty
+    - title: Certificates
       children:
       - issued: 09.2026
         expired: 
@@ -80,10 +115,10 @@ ANALYTICS:
  title: Analytics Overview
  description: A quick breakdown of programming languages, categories, and additional metrics on WakaTime.
  languages: Programming Languages
- categories: Categiries
+ categories: Categories
  os: Operating Systems
  editors: Editors
- powered_by: Dane dostarczone przez
+ powered_by: Data powered by
 
 ---
 

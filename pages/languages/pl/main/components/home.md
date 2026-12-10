@@ -4,15 +4,16 @@ component: main_home
 lang: pl
 permalink: /pl/
 
+# {page} ELEMENTS
 TITLE: Strona główna
 META:
  description: Szymon Wilk aka WilkDev, programista z Krakowa specjalizujący się w Pythonie, systemach backendowych, aplikacjach webowych, REST API, usługach chmurowych oraz rozwiązaniach opartych na sztucznej inteligencji. Poznaj moje projekty, doświadczenie, wykształcenie i kompetencje techniczne.
 
 # LANDING
 LANDING:
- title: Witam na WilkDev github.io
+ title: Cześć, jestem Szymon i jestem programistą.
  context: |
-  Projektowanie i tworzenie oprogramowania dopasowanego do Twoich celów i sposobu pracy, przekształcanie Twoich pomysłów w funkcjonalne i skuteczne rozwiązania, które usprawniają procesy, zwiększają efektywność, automatyzują zadania i pomagają rozwijać Twój biznes.
+  Tworzę systemy backendowe, aplikacje webowe, API oraz rozwiązania oparte na sztucznej inteligencji. Poznaj moje projekty, doświadczenie i umiejętności techniczne.
 # ABOUT
 ABOUT: 
  title: O mnie
@@ -25,39 +26,72 @@ ABOUT:
 
   Swobodnie poznaję nowe technologie i dostosowuję się do różnych projektów — zarówno w obszarze backendu, frontendu, aplikacji full-stack, integracji rozwiązań opartych na AI, jak i innych wyzwań związanych z tworzeniem oprogramowania.
 
-# PROJECTS
-PROJECTS:
-  - title: Projects
-    children:
-    - title: Comertial
-      children:
-      - title: Programista Fullstack
-        company: ArmsLength AI
-        started: 12.2023
-        ended: 04.2026
-      - title: Stażysta ds. Tworzenia RESTful API w Spring Boot
-        company: CodersPeak
-        started: 08.2018
-        ended: 11.2018
-    - title: Personal  
+COMMERCIAL:
+  title: Projekty komercyjne
+  children:
+   - title: Programista Fullstack
+     company: ArmsLength AI
+     started: 12.2023
+     ended: 04.2026
+     details: | 
+      Kompleksowy rozwój i utrzymanie aplikacji, projektowanie
+      oraz implementacja backendu i API, rozwój logiki biznesowej i
+      integracji z zewnętrznymi usługami, zarządzanie bazą
+      PostgreSQL, S3 Storage oraz workflow AI/LLM, wdrażanie,
+      monitoring i utrzymanie aplikacji w środowisku Azure z
+      wykorzystaniem Git oraz praktyk DevOps.
+   - title: Stażysta ds. Tworzenia RESTful API w Spring Boot
+     company: CodersPeak
+     started: 08.2018
+     ended: 11.2018
+     details: |
+       Stworzenie RESTful API przy użyciu technologii Spring Boot
+       wraz z implementacją bazy danych MySQL. Komunikacja
+       została zrealizowana przy pomocy protokołu bezpieczeństwa
+       OAuth 2.0.
+
+   
+NON_COMMERCIAL:
+  title: Projekty własne
+  children:
+    - title: GitHub Page
+      description: Osobista strona internetowa stworzona z wykorzystaniem Jekyll i Bootstrap, prezentująca moje doświadczenie zawodowe, wykształcenie, umiejętności oraz realizowane projekty. Zawiera sekcję narzędzia, w której udostępniam różnorodne narzędzia i rozwiązania internetowe. 
+      url: null
+      details: /pl/personal-projects/github-page
+      mockup: /assets/img/non-commercial/github-page-mockup.png
+    - title: Trivia Tracker
+      description: Aplikacja Next.js, Tailwind CSS i PostgreSQL, służąca do zapisywania wyników quizów PvP, śledzenia osiągnięć graczy, porównywania ich wyników i prowadzenia statystyk rozgrywek. 
+      url: https://trivia-tracker-three.vercel.app/
+      details: /pl/personal-projects/trivia-tracker
+      mockup: /assets/img/non-commercial/trivia-tracker-mockup.png
+    - title: Terminal
+      description: Własny lokalny serwer Linux działający 24/7, na którym hostuję autorskie aplikacje, bazy danych i usługi wspierające codzienne zarządzanie, automatyzację oraz inne projekty.
+      url: null
+      details: /pl/personal-projects/terminal
+      mockup: null
+    - title: Więcej w przygotowaniu...
+      description: null
+      url: null
+      details: null
+      mockup: null
 
 # EDU
 EDU:
-  - title: Edukacja
-    children:
+  title: Edukacja
+  children:
     - title: Ogólnie
       children:
-      - title: Stopień magistra
+      - title: Tytuł magistra
         started: 2020
         ended: 2023
         place: Uniwersytet Jagielloński w Krakowie
         subject: Informatyka Gier Komputerowych
-      - title: Stopień inżyniera
+      - title: Tytuł inżyniera
         started: 2015
         ended: 2018
         place: Wyższa Szkoła Ekonomii i Informatyki w Krakowie
         subject: Informatyka i ekonometria
-    - title: Certificates
+    - title: Certyfikaty
       children:
       - issued: 09.2026
         expired: 
@@ -65,13 +99,12 @@ EDU:
         issued_by: Udemy
         id: UC-24cd4eb9-8def-4827-829a-7131d8dd4af5
         url: https://www.udemy.com/certificate/UC-24cd4eb9-8def-4827-829a-7131d8dd4af5
-
 # INFORMATION
 INFORMATION:
   - technologies: Technologie
     topics: Tematy
     buzzterms: Branżowe buzzwordy
-    tools: Narzdzia
+    tools: Narzędzia
 
 # ANALYTICS
 ANALYTICS:
@@ -81,7 +114,7 @@ ANALYTICS:
  categories: Kategorie
  os: Systemy operacyjne
  editors: Edytory
- powered_by: Data powered by
+ powered_by: Dane dostarczone przez
 
 ---
 

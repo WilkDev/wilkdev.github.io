@@ -186,13 +186,15 @@ const createArrow = (direction) => {
     button.className = `
         technologies-arrow
         technologies-arrow-${direction}
-        btn btn-light
+        btn btn-outline-secondary
         rounded-circle
         shadow-sm
         d-flex align-items-center justify-content-center
     `;
 
-    button.innerHTML = direction === "left" ? "&lsaquo;" : "&rsaquo;";
+    button.innerHTML = direction === "left"
+        ? '<i class="bi bi-chevron-left"></i>'
+        : '<i class="bi bi-chevron-right"></i>';
 
     button.addEventListener("click", () => {
         techElement.scrollBy({
