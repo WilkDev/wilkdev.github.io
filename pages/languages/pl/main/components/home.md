@@ -64,6 +64,11 @@ NON_COMMERCIAL:
       url: https://trivia-tracker-three.vercel.app/
       details: /pl/personal-projects/trivia-tracker
       mockup: /assets/img/non-commercial/trivia-tracker-mockup.png
+    - title: TAL-LOST (MMORPG)
+      description: Prototyp gry MMORPG, obejmujący aplikację kliencką opartą na Angularze oraz backend serwerowy Python Flask.
+      url: https://tal-lost-client.onrender.com/
+      details: /pl/personal-projects/tal-lost
+      mockup: /assets/img/non-commercial/tal-lost-mockup.png
     - title: Terminal
       description: Własny lokalny serwer Linux działający 24/7, na którym hostuję autorskie aplikacje, bazy danych i usługi wspierające codzienne zarządzanie, automatyzację oraz inne projekty.
       url: null
